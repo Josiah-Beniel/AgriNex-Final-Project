@@ -1,0 +1,71 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: agrinex-auth-service
+
+  profiles:
+    active: dev
+
+  datasource:
+    url: jdbc:mysql://localhost:3307/agrinex?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+    username: root
+    password: 2727Vig@2727
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  sql:
+    init:
+      mode: never
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+  endpoint:
+    health:
+      show-details: always
+
+app:
+  jwt:
+    secret: change-this-super-secret-key-in-prod-min-32-chars!!
+    access-token-expiry-ms: 3600000
+    refresh-token-expiry-ms: 604800000
+
+  otp:
+    expiry-minutes: 5
+    length: 6
+    delivery: console
+
+  cors:
+    allowed-origins: "http://localhost:8082,http://10.58.17.253:8082,http://10.58.16.136:8082,http://localhost:5173,http://localhost:3000,http://localhost:5174"
+
+  core-service:
+    base-url: http://localhost:8080
+
+  internal:
+    api-key: change-this-internal-service-key-in-prod
+
+logging:
+  level:
+    root: INFO
+    com.agrinex.authservice: INFO
+    org.springframework.security: WARN

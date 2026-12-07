@@ -1,0 +1,47 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: agrinex-admin-service
+
+  profiles:
+    active: dev
+
+  datasource:
+    url: jdbc:mysql://localhost:3307/agrinex?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+    username: root
+    password: 2727Vig@2727
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  sql:
+    init:
+      mode: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always
+
+app:
+  jwt:
+    secret: change-this-super-secret-key-in-prod-min-32-chars!!
+    access-token-expiry-ms: 3600000
+    refresh-token-expiry-ms: 604800000
+
+  cors:
+    allowed-origins: http://localhost:8082
+
+logging:
+  level:
+    root: INFO
+    com.agrinex.adminservice: INFO
+    org.springframework.security: WARN
